@@ -127,6 +127,7 @@ MY_PAINTSTRUCT ENDS
     windowRect MY_RECT <>
     ps MY_PAINTSTRUCT <>
 
+    sandBrush DWORD 0
 
 .code
 
@@ -157,8 +158,10 @@ main PROC
     INVOKE LoadCursorA, 0, 32512
     MOV wc.hCursor, EAX
 
-    ; White window background
-    MOV wc.hbrBackground, 6
+    ; Sand coloured background
+    INVOKE CreateSolidBrush, 00C2D9F2h
+    MOV sandBrush, EAX
+    MOV wc.hbrBackground, EAX
 
     MOV wc.lpszMenuName, 0
     MOV wc.lpszClassName, OFFSET windowClass
